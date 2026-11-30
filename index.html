@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FOR RENT! 방 구함! — 원룸 모형 프로젝트</title>
+<title>FOR RENT! 방 구함! — 1/ROOM 하나의 방을 나누다</title>
 <meta name="description" content="원룸 모형 프로젝트 · 아메리칸 팝 빈티지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,17 +13,22 @@
    색 · 기본값  (색을 바꾸고 싶으면 여기만 고치면 돼요)
    ========================================================= */
 :root{
-  --maroon:#7a1416;
-  --maroon-dark:#4e0c0e;
-  --cream:#f4e8cc;
-  --paper:#fbf4e2;
-  --yellow:#ffd93b;
-  --yellow-deep:#f2b705;
-  --red:#d62828;
-  --navy:#1d2a6b;
-  --ink:#231a16;
-  --check-a:#e4e0d6;
-  --check-b:#a9a398;
+  /* 판넬 색 — BASE: 아이보리 #DDD8BC · 세이지 #839C87 · 월넛 #6F5543
+                POINT: 레드 #CA213D · 오렌지 #F67421 · 옐로 #FDDD03 · 그린 #09B211 */
+  --maroon:#6F5543;       /* 배경 = 월넛 */
+  --maroon-dark:#3d2c22;  /* 진한 월넛 (글자 테두리) */
+  --cream:#DDD8BC;        /* 액자 = 아이보리 */
+  --paper:#f4f1e2;
+  --yellow:#FDDD03;
+  --yellow-deep:#e0b300;
+  --red:#CA213D;
+  --orange:#F67421;
+  --green:#09B211;
+  --sage:#839C87;
+  --navy:#3e5a47;         /* 라벨 = 진한 세이지 */
+  --ink:#2a1f19;
+  --check-a:#ebe7d2;
+  --check-b:#a9bba9;
   --en:"Anton", "Impact", "Arial Narrow Bold", sans-serif;
   --ko-display:"Black Han Sans", "Noto Sans KR", sans-serif;
   --body:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
@@ -112,14 +117,14 @@ a{color:inherit}
 /* 광고 글씨 — 노란 글자 + 갈색 테두리 + 그림자 */
 .ad{
   font-family:var(--en);color:var(--yellow);line-height:.95;letter-spacing:.01em;
-  -webkit-text-stroke:3px #6b1d0f;paint-order:stroke fill;
-  text-shadow:5px 5px 0 rgba(40,10,5,.55);
+  -webkit-text-stroke:3px var(--maroon-dark);paint-order:stroke fill;
+  text-shadow:5px 5px 0 rgba(40,25,15,.5);
   text-transform:uppercase;
 }
 .ad-ko{
   font-family:var(--ko-display);color:var(--yellow);
-  -webkit-text-stroke:3px #6b1d0f;paint-order:stroke fill;
-  text-shadow:4px 4px 0 rgba(40,10,5,.55);
+  -webkit-text-stroke:3px var(--maroon-dark);paint-order:stroke fill;
+  text-shadow:4px 4px 0 rgba(40,25,15,.5);
 }
 h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .screen .sub{
@@ -154,7 +159,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
   background:radial-gradient(circle at 35% 30%, #fff6b0, var(--yellow) 55%, var(--yellow-deep));
   border:2px solid #8a3b0a;box-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
-.dial span.dash{background:none;border:none;box-shadow:none;color:var(--yellow);width:14px;-webkit-text-stroke:2px #6b1d0f;paint-order:stroke fill}
+.dial span.dash{background:none;border:none;box-shadow:none;color:var(--yellow);width:14px;-webkit-text-stroke:2px var(--maroon-dark);paint-order:stroke fill}
 .hero .info{
   margin-top:16px;font-weight:900;color:var(--maroon-dark);font-size:15px;
   background:var(--cream);display:inline-block;padding:4px 12px;border:2px solid var(--maroon-dark);
@@ -189,13 +194,13 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 /* ✎ 작성 가이드 칸 — 글을 넣으면 사라질 부분 */
 .guide{
   position:relative;display:block;
-  background:#fffbe6;border:2px dashed var(--navy);border-radius:6px;
+  background:#fffbe6;border:2px dashed #2b3a7a;border-radius:6px;
   padding:12px 14px 12px;margin:0 0 14px;
   font-family:var(--body);font-size:13.5px;line-height:1.6;color:#2b3a7a;word-break:keep-all;
 }
 .guide::before{
   content:"✎ 작성 가이드";display:block;font-weight:900;font-size:11.5px;letter-spacing:.04em;
-  color:#fff;background:var(--navy);width:max-content;padding:0 7px;border-radius:3px;margin-bottom:6px;
+  color:#fff;background:#2b3a7a;width:max-content;padding:0 7px;border-radius:3px;margin-bottom:6px;
 }
 .guide em{font-style:normal;font-weight:700;color:var(--red)}
 .guide.inline{display:inline-block;padding:4px 8px;margin:0}
@@ -272,7 +277,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .cta{
   display:inline-block;margin-top:22px;text-decoration:none;
   font-family:var(--ko-display);font-size:20px;color:#fff;
-  background:#1f6b45;border:3px solid #fff;padding:10px 18px;
+  background:var(--sage);border:3px solid #fff;padding:10px 18px;
   box-shadow:4px 4px 0 rgba(0,0,0,.45);
 }
 .cta small{display:block;font-family:var(--en);font-size:12px;letter-spacing:.14em;color:#ffe066}
@@ -357,6 +362,22 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .lightbox.open{display:grid}
 .lightbox img{max-height:86vh;border:6px solid var(--cream);outline:4px solid var(--red)}
 
+.ph.real{aspect-ratio:auto;background:#fff}
+.ph.real img{height:auto;object-fit:contain;cursor:zoom-in}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots figure{margin:0}
+.shots .main{grid-column:1/-1}
+.shots .sub .ph{aspect-ratio:4/3}
+.shots .sub .ph img{cursor:zoom-in}
+.shots figcaption{font-size:12px;font-weight:700;color:#5a4d42;margin-top:5px}
+.steps p{margin-bottom:4px}
+.lead-body{font-size:15.5px;color:#3d2c22}
+.palette.base{grid-template-columns:repeat(3,1fr)}
+.swatch span b{display:block;font-family:var(--en);font-weight:400;font-size:13px;letter-spacing:.04em}
+.pal-label{display:block;font-family:var(--en);font-size:13px;letter-spacing:.1em;color:var(--maroon-dark);margin:16px 0 6px}
+.chip.alt{background:var(--sage);color:#fff}
+.chip.alt2{background:var(--orange);color:#fff}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .ticker div{transform:none}
@@ -405,10 +426,10 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
       <div class="burst">단 한 칸!<br>선착순</div>
       <span class="ad big">For Rent!</span>
       <span class="ad-ko big">방 구함!</span>
-      <div class="dial" aria-label="ONE-ROOM">
-        <span>O</span><span>N</span><span>E</span><span class="dash">-</span><span>R</span><span>O</span><span>O</span><span>M</span>
+      <div class="dial" aria-label="1/ROOM">
+        <span>1</span><span class="dash">/</span><span>R</span><span>O</span><span>O</span><span>M</span>
       </div>
-      <span class="info">원룸 모형 프로젝트 · 아메리칸 팝 빈티지</span>
+      <span class="info">1/ROOM · 하나의 방을 나누다</span>
     </div>
     <nav class="channels" aria-label="채널 목록">
       <h3>TODAY'S CHANNELS</h3>
@@ -433,41 +454,48 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 
     <div class="paper">
       <span class="label">ONE LINE</span>
-      <p class="guide"><em>컨셉 한 줄 요약 · 20자 안팎</em><br>판넬 제목 바로 밑에 쓸 법한 문장이에요. 큰 글씨로 들어가요.<br>예) "90년대 미국 동네 광고 속으로 이사 온 원룸"</p>
+      <p class="lead">2000년대 하이틴 영화 속<br>주인공의 방</p>
+      <p class="lead-body">음악과 빈티지 소품, 선명한 색으로 취향을 채워 가는 20대 대학생의 공간. 조금 어수선해도 자유롭고, 좋아하는 것들로 가득한 자신만의 작은 세계.</p>
 
       <span class="label">KEYWORDS</span>
       <div class="chips">
-        <span class="chip empty">키워드 1 (2~6자)</span>
-        <span class="chip empty">키워드 2</span>
-        <span class="chip empty">키워드 3</span>
+        <span class="chip">#아메리칸</span>
+        <span class="chip alt2">#빈티지</span>
+        <span class="chip alt">#공간분리</span>
       </div>
     </div>
 
     <div class="paper">
       <span class="label">01 · WHY</span>
       <h3>왜 아메리칸 팝 빈티지?</h3>
-      <p class="guide"><em>컨셉을 고른 이유 · 150~200자 (3~4문장)</em><br>어디서 영감을 받았는지, 원룸에 왜 이 분위기가 어울린다고 생각했는지 써 주세요. 판넬에 못 넣은 개인적인 이야기가 들어가면 좋아요.</p>
+      <p>어릴 적부터 〈프렌즈〉를 비롯해 〈모던 패밀리〉, 〈빅뱅 이론〉, 〈사인필드〉, 〈브루클린 나인-나인〉 같은 미국 시트콤을 보며 자랐다. 화면 속 공간과 그 분위기가 늘 좋았고, 작은 원룸에도 내가 좋아하는 장면과 취향을 담고 싶었다.</p>
     </div>
 
     <div class="paper">
       <span class="label">02 · HOW</span>
       <h3>어떻게 표현했나</h3>
-      <p class="guide"><em>컨셉을 공간에 옮긴 방법 · 150~200자</em><br>색, 바닥이나 벽 패턴, 가구 모양, 소품을 하나씩 짚어 주세요.<br>예) "체커보드 바닥으로 다이너 느낌을 냈고…"</p>
+      <p>미국 시트콤 특유의 편안하고 개성 있는 분위기를 담고 싶었다. 크림색 벽과 월넛 바닥으로 바탕을 차분하게 잡고, 가구와 소품에 선명한 원색을 더해 빈티지한 팝 감성을 살렸다. 위에서 내려다보는 탑뷰에서 시선이 가장 먼저 닿는 중앙에는 컬러풀한 집 모양 러그를 놓아 위트를 더했다.</p>
 
-      <span class="label">COLOR</span>
+      <span class="pal-label">POINT COLOR — OBJECT</span>
       <div class="palette">
-        <div class="swatch"><i style="background:var(--red)"></i><span>색 이름<br>쓰인 곳</span></div>
-        <div class="swatch"><i style="background:var(--yellow)"></i><span>색 이름<br>쓰인 곳</span></div>
-        <div class="swatch"><i style="background:#2f6fb5"></i><span>색 이름<br>쓰인 곳</span></div>
-        <div class="swatch"><i style="background:var(--check-a)"></i><span>색 이름<br>쓰인 곳</span></div>
+        <div class="swatch"><i style="background:#CA213D"></i><span><b>#CA213D</b>러그의<br>강렬한 레드</span></div>
+        <div class="swatch"><i style="background:#F67421"></i><span><b>#F67421</b>빈티지<br>냉장고 오렌지</span></div>
+        <div class="swatch"><i style="background:#FDDD03"></i><span><b>#FDDD03</b>주방 타일과<br>붙박이장 옐로</span></div>
+        <div class="swatch"><i style="background:#09B211"></i><span><b>#09B211</b>후드와 침대의<br>그린</span></div>
       </div>
-      <p class="guide" style="margin-top:14px"><em>실제로 쓴 색 4개</em> — 색 이름과 "어디에 썼는지(예: 소파, 바닥)"를 알려주면 칸 색도 맞춰 바꿀게요.</p>
+
+      <span class="pal-label">BASE COLOR — SPACE</span>
+      <div class="palette base">
+        <div class="swatch"><i style="background:#DDD8BC"></i><span><b>#DDD8BC</b>공간을 감싸는<br>따뜻한 아이보리</span></div>
+        <div class="swatch"><i style="background:#839C87"></i><span><b>#839C87</b>공간을 나누는<br>세이지 그린</span></div>
+        <div class="swatch"><i style="background:#6F5543"></i><span><b>#6F5543</b>공간의 중심<br>월넛 브라운</span></div>
+      </div>
     </div>
 
     <div class="paper">
       <span class="label">03 · WHO</span>
       <h3>이 방에 사는 사람</h3>
-      <p class="guide"><em>가상의 거주자 소개 · 100~150자</em><br>누가 살고, 하루를 어떻게 보내는지 짧게 써 주세요. 거주자를 따로 정하지 않았다면 "이 방에서 보내는 하루" 장면으로 써도 좋아요.</p>
+      <p>이 방의 주인은 20대 초반의 대학생이다. 낮에는 책상에서 공부하고, 밤에는 침대에 기대 음악을 듣거나 친구들과 수다를 떤다. 음악과 잡지, 작은 소품들이 여기저기 놓여 있어 깔끔하게 정돈된 방은 아니지만, 그래서 더 편안한 자신만의 공간이다.</p>
     </div>
   </section>
 
@@ -483,23 +511,30 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
       <ol class="steps">
         <li>
           <div class="step-head"><span class="n">1</span><h4>리서치 · 아이디어</h4></div>
-          <p class="guide"><em>80~120자 (2~3문장)</em> 무엇을 조사했고 어떤 아이디어로 시작했는지</p>
-          <div class="ph empty"><span><b>PHOTO</b>스케치북, 무드보드,<br>아이디어 메모</span></div>
+          <p>좋아하는 옛날 시트콤들을 다시 보며 화면 속 공간을 유심히 살폈다. 마음에 드는 장면과 자료를 모으고, 평면도 위에 아이디어를 겹쳐 그려 보며 디자인을 시작했다.</p>
+          <div class="ph real"><img src="images/p1.jpg" alt="시트콤 속 공간 레퍼런스와 평면 위 아이디어 스케치" loading="lazy"></div>
         </li>
         <li>
           <div class="step-head"><span class="n">2</span><h4>평면 · 도면</h4></div>
-          <p class="guide"><em>80~120자</em> 공간을 어떻게 나눴고, 가구를 어떻게 배치했는지</p>
-          <div class="ph empty"><span><b>PHOTO</b>평면도 / 손 스케치</span></div>
+          <p>현관에서 멀어질수록 사적인 공간이 나오도록 배치했다. 자주 드나들고 움직이는 현관·주방·거실은 앞쪽에, 잠자는 공간은 한 단 높은 곳에, 서재와 드레스업은 벽 뒤 가장 안쪽에 두었다. 그리고 하나의 방을 벽, 단차, 바닥 마감, 색이라는 네 가지 방법으로 나누었다.</p>
+          <div class="shots">
+            <figure class="main"><div class="ph real"><img src="images/p2.jpg" alt="가구 배치 평면도" loading="lazy"></div><figcaption>가구 배치 평면도</figcaption></figure>
+            <figure class="sub"><div class="ph"><img src="images/p2-sketch.jpg" alt="침대와 주방 투시 스케치" loading="lazy"></div><figcaption>투시 스케치</figcaption></figure>
+            <figure class="sub"><div class="ph"><img src="images/p2-color.jpg" alt="색과 재료 계획 스케치" loading="lazy"></div><figcaption>색 · 재료 계획</figcaption></figure>
+          </div>
         </li>
         <li>
           <div class="step-head"><span class="n">3</span><h4>모형 제작</h4></div>
-          <p class="guide"><em>80~120자</em> 재료, 어려웠던 부분, 해결한 방법</p>
-          <div class="ph empty"><span><b>PHOTO</b>만드는 중인 모형</span></div>
+          <p>위에서 내려다보는 탑뷰 모형이라 벽보다 바닥이 먼저 눈에 들어온다. 바닥의 디테일을 살리려고 스케일에 맞춰 장판을 하나하나 잘라 붙였는데, 이 작업이 꽤 오래 걸렸다. 그래도 완성도가 점점 올라가는 게 눈에 보여서 즐겁게 작업했다.</p>
+          <div class="shots">
+            <figure class="main"><div class="ph real"><img src="images/p3.jpg" alt="벽체와 바닥, 가구 판재 부품" loading="lazy"></div><figcaption>벽체 · 바닥 · 가구 부품</figcaption></figure>
+            <figure class="sub"><div class="ph"><img src="images/p3-floor.jpg" alt="잘라 붙인 바닥 장판 클로즈업" loading="lazy"></div><figcaption>한 줄씩 붙인 바닥</figcaption></figure>
+          </div>
         </li>
         <li>
           <div class="step-head"><span class="n">4</span><h4>마무리 · 디테일</h4></div>
-          <p class="guide"><em>80~120자</em> 소품, 색칠, 마지막에 더한 디테일</p>
-          <div class="ph empty"><span><b>PHOTO</b>디테일 클로즈업</span></div>
+          <p>작은 가구와 소품들을 빈티지한 색감에 맞춰 하나하나 색칠해 만들었다. 조그만 물건들이 하나씩 완성되어 가는 과정이 눈으로 보기에도 즐거웠다.</p>
+          <div class="ph real"><img src="images/p4.jpg" alt="모형에 들어갈 가구와 소품들" loading="lazy"></div>
         </li>
       </ol>
     </div>
@@ -577,7 +612,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
       <a class="cta" href="#" id="hkLink"><small>NEXT CHANNEL ▶</small>홍콩 집도 구경하기</a>
     </div>
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="signoff">END OF BROADCAST<small>원룸 모형 프로젝트 · 과제전 2026</small></div>
+    <div class="signoff">END OF BROADCAST<small>1/ROOM · 하나의 방을 나누다 · 과제전 2026</small></div>
   </section>
 
 </main>
@@ -594,8 +629,8 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 <button class="tv-tab" id="tvTab" type="button">♪ TV</button>
 
 <div class="ticker" aria-hidden="true"><div>
-  ★ FOR RENT <b>★</b> 방 구함! <b>★</b> ONE ROOM ONLY <b>★</b> 아메리칸 팝 빈티지 <b>★</b> CALL NOW <b>★</b> 선착순 단 한 칸 <b>★</b>
-  ★ FOR RENT <b>★</b> 방 구함! <b>★</b> ONE ROOM ONLY <b>★</b> 아메리칸 팝 빈티지 <b>★</b> CALL NOW <b>★</b> 선착순 단 한 칸 <b>★</b>
+  ★ FOR RENT <b>★</b> 방 구함! <b>★</b> 1/ROOM <b>★</b> 하나의 방을 나누다 <b>★</b> 아메리칸 팝 빈티지 <b>★</b> CALL NOW <b>★</b>
+  ★ FOR RENT <b>★</b> 방 구함! <b>★</b> 1/ROOM <b>★</b> 하나의 방을 나누다 <b>★</b> 아메리칸 팝 빈티지 <b>★</b> CALL NOW <b>★</b>
 </div></div>
 
 <div class="lightbox" id="lightbox"><img alt=""></div>
@@ -697,7 +732,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 
   /* ---------- 사진 크게 보기 ---------- */
   const lb = $('#lightbox'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.gallery .ph img').forEach(img => img.addEventListener('click', () => {
+  document.querySelectorAll('.ph img').forEach(img => img.addEventListener('click', () => {
     lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
   }));
   lb.addEventListener('click', () => lb.classList.remove('open'));
