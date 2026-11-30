@@ -7,7 +7,7 @@
 <meta name="description" content="원룸 모형 프로젝트 · 아메리칸 팝 빈티지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=Permanent+Marker&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    색 · 기본값  (색을 바꾸고 싶으면 여기만 고치면 돼요)
@@ -388,6 +388,33 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .ph.tall{aspect-ratio:3/4}
 .gallery figure.wide .ph.real{aspect-ratio:auto}
 
+/* 도면 */
+.drawings figure{margin:14px 0 0}
+.drawings figcaption{font-size:12.5px;font-weight:700;color:#5a4d42;margin-top:6px;text-align:center}
+.drawings .elev{width:78%;margin:22px auto 0}
+.drawings .elev .ph{border:none;box-shadow:none;background:none}
+
+/* 룸메이트 소개 */
+.mates-paper{padding-bottom:36px}
+.twin{text-align:center;margin:0 0 26px!important;font-size:13px;color:#5a4d42;font-weight:700}
+.twin span{display:block;font-family:var(--en);font-size:24px;letter-spacing:.04em;color:var(--maroon-dark);font-weight:400;margin-bottom:2px}
+.mate{display:grid;grid-template-columns:48% 1fr;gap:14px;align-items:center;margin-bottom:30px}
+.mate.flip{grid-template-columns:1fr 48%}
+.mate.flip .pola{order:2;transform:rotate(3.5deg)}
+.pola{position:relative;transform:rotate(-3.5deg);filter:drop-shadow(4px 6px 0 rgba(0,0,0,.22))}
+.pola img{width:100%;cursor:zoom-in}
+.tape{position:absolute;top:-10px;left:50%;width:64px;height:22px;margin-left:-32px;z-index:2;
+  background:rgba(253,221,3,.75);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.mate.flip .tape{background:rgba(240,96,154,.7);transform:rotate(5deg)}
+.note{background:#fff;border:2px solid var(--ink);padding:12px 12px 10px;box-shadow:3px 3px 0 rgba(0,0,0,.2);transform:rotate(1.5deg)}
+.mate.flip .note{transform:rotate(-1.5deg)}
+.note h5{font-family:"Permanent Marker",var(--en);font-weight:400;font-size:22px;line-height:1.1;color:var(--ink);margin-bottom:8px}
+.note h5 em{font-style:normal;display:inline-block;font-size:30px;color:#fff;background:var(--red);padding:0 6px;transform:rotate(-3deg);margin-right:2px;box-shadow:2px 2px 0 var(--maroon-dark)}
+.mate.flip .note h5 em{background:#167ad7}
+.note dl{margin:0}
+.note dt{font-family:var(--en);font-size:11px;letter-spacing:.14em;color:#8a7a6c;margin-top:6px}
+.note dd{margin:0;font-family:"Permanent Marker",var(--body);font-size:15px;line-height:1.3;color:var(--maroon-dark)}
+
 @media (prefers-reduced-motion: reduce){
   /* 휴대폰 '동작 줄이기'가 켜져 있으면 다른 움직임은 멈추고, 띠만 천천히 흘러가요 */
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -612,6 +639,13 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
         <figure class="wide"><div class="ph"><img src="images/g3.jpg" alt="벽 뒤의 서재와 드레스업 공간" loading="lazy"></div><figcaption>벽 뒤에 숨은 서재와 드레스업</figcaption></figure>
       </div>
     </div>
+    <div class="paper drawings">
+      <span class="label">DRAWINGS</span>
+      <h3>컬러링 도면</h3>
+      <p>모형과 같은 색으로 직접 컬러링한 평면도와 입면도. 위에서 본 배치와 벽면마다의 모습을 함께 볼 수 있다.</p>
+      <figure><div class="ph real"><img src="images/d-plan.jpg" alt="컬러링한 평면도" loading="lazy"></div><figcaption>평면도</figcaption></figure>
+      <figure class="elev"><div class="ph real"><img src="images/d-elev.jpg" alt="집 모양으로 모은 컬러링 입면도" loading="lazy"></div><figcaption>입면도</figcaption></figure>
+    </div>
   </section>
 
   <!-- ============ CH 05 TEAM ============ -->
@@ -619,16 +653,33 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
     <div class="screen">
       <div class="flash"></div>
       <span class="ch-label">CH 05</span>
-      <h2 class="ad">Meet the Team!</h2>
+      <h2 class="ad">Meet the Room&shy;mates!</h2>
       <span class="sub">만든 사람들</span>
     </div>
-    <div class="paper">
-      <p class="guide"><em>팀원마다 이름 · 맡은 일 · 한마디 30자 안팎</em> — 얼굴 사진 대신 캐리커처나 모형 속 소품 사진도 괜찮아요.</p>
-      <div class="team">
-        <div class="member"><div class="face">PHOTO</div><div><h5>이름</h5><span class="role">맡은 일</span><p>한마디</p></div></div>
-        <div class="member"><div class="face">PHOTO</div><div><h5>이름</h5><span class="role">맡은 일</span><p>한마디</p></div></div>
-        <div class="member"><div class="face">PHOTO</div><div><h5>이름</h5><span class="role">맡은 일</span><p>한마디</p></div></div>
-      </div>
+    <div class="paper mates-paper">
+      <p class="twin"><span>TWO YEONJUS, ONE ROOM.</span>둘 다 이름이 연주라서, 성으로 구분해 주세요!</p>
+
+      <article class="mate">
+        <div class="pola"><span class="tape"></span><img src="images/t-shin.jpg" alt="신연주 폴라로이드 사진" loading="lazy"></div>
+        <div class="note">
+          <h5><em>SHIN</em> yeonju</h5>
+          <dl>
+            <dt>ROLE</dt><dd>The Teacher &amp; The Nagger</dd>
+            <dt>MOTTO</dt><dd>“not a morning person LOL”</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="mate flip">
+        <div class="pola"><span class="tape"></span><img src="images/t-oh.jpg" alt="오연주 폴라로이드 사진" loading="lazy"></div>
+        <div class="note">
+          <h5><em>OH</em> yeonju</h5>
+          <dl>
+            <dt>ROLE</dt><dd>The Wildcard</dd>
+            <dt>MOTTO</dt><dd>“Do not disturb ever.”</dd>
+          </dl>
+        </div>
+      </article>
     </div>
   </section>
 
