@@ -21,7 +21,7 @@
   --paper:#f4f1e2;
   --yellow:#FDDD03;
   --yellow-deep:#e0b300;
-  --red:#CA213D;
+  --red:#F0609A;          /* 버블껌 핑크 (원래 레드 #CA213D) */
   --orange:#F67421;
   --green:#09B211;
   --sage:#839C87;
@@ -155,7 +155,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .dial span{
   width:clamp(28px,8.4vw,40px);height:clamp(28px,8.4vw,40px);border-radius:50%;
   display:grid;place-items:center;
-  font-family:var(--en);font-size:clamp(17px,5vw,24px);color:var(--red);
+  font-family:var(--en);font-size:clamp(17px,5vw,24px);color:#D63C7E;
   background:radial-gradient(circle at 35% 30%, #fff6b0, var(--yellow) 55%, var(--yellow-deep));
   border:2px solid #8a3b0a;box-shadow:2px 2px 0 rgba(0,0,0,.45);
 }
@@ -172,7 +172,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .channels a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--maroon-dark)}
 .channels a b{
   width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--en);font-size:22px;color:var(--red);
+  font-family:var(--en);font-size:22px;color:#D63C7E;
   background:radial-gradient(circle at 35% 30%, #fff6b0, var(--yellow) 55%, var(--yellow-deep));
   border:2px solid #8a3b0a;box-shadow:2px 2px 0 rgba(0,0,0,.35);transition:transform .15s;
 }
@@ -240,7 +240,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .step-head{display:flex;align-items:center;gap:10px}
 .step-head .n{
   flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--en);font-size:22px;color:var(--red);
+  font-family:var(--en);font-size:22px;color:#D63C7E;
   background:radial-gradient(circle at 35% 30%, #fff6b0, var(--yellow) 55%, var(--yellow-deep));
   border:2px solid #8a3b0a;box-shadow:2px 2px 0 rgba(0,0,0,.35);
 }
@@ -294,16 +294,19 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
    ========================================================= */
 .ticker{
   position:fixed;left:0;right:0;bottom:0;z-index:45;overflow:hidden;
-  background:var(--yellow);border-top:3px solid var(--maroon-dark);
+  background:#167ad7;border-top:3px solid var(--maroon-dark);
   height:calc(40px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
 }
 .ticker div{
-  display:inline-block;white-space:nowrap;line-height:37px;
-  font-family:var(--en);font-size:19px;letter-spacing:.06em;color:var(--maroon-dark);
-  animation:roll 22s linear infinite;
+  display:block;width:max-content;white-space:nowrap;line-height:37px;
+  font-family:var(--en);font-size:19px;letter-spacing:.06em;color:#fff;
+  text-shadow:2px 2px 0 rgba(0,0,0,.25);
+  will-change:transform;
+  -webkit-animation:roll 22s linear infinite;animation:roll 22s linear infinite;
 }
-.ticker b{color:var(--red);font-weight:400}
-@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker b{color:var(--yellow);font-weight:400}
+@-webkit-keyframes roll{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0)}}
+@keyframes roll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* =========================================================
    미니 TV (유튜브 음악)
@@ -379,8 +382,9 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
 .chip.alt2{background:var(--orange);color:#fff}
 
 @media (prefers-reduced-motion: reduce){
+  /* 휴대폰 '동작 줄이기'가 켜져 있으면 다른 움직임은 멈추고, 띠만 천천히 흘러가요 */
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .ticker div{transform:none}
+  .ticker div{-webkit-animation:roll 40s linear infinite!important;animation:roll 40s linear infinite!important}
 }
 </style>
 </head>
@@ -392,7 +396,7 @@ h2.ad{font-size:clamp(52px,15vw,78px);transform:rotate(-3deg)}
      YOUTUBE_START : 몇 초부터 틀지 (처음부터면 0)
      ========================================================= -->
 <script>
-  const YOUTUBE_ID = "";
+  const YOUTUBE_ID = "ovzCMTniKQ0";
   const YOUTUBE_START = 0;
 </script>
 
